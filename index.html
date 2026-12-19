@@ -1,0 +1,323 @@
+<html>
+<style>
+    body {
+        margin: 0;
+    }
+</style>
+
+<body>
+    <canvas id="canvas" height="1080px" width="1920px"></canvas>
+    <script>
+
+        let id = -1;
+
+        const piano_white_key_type = 1;
+        const piano_black_key_type = 0;
+
+        let buttons = [];
+        let notes = ["do", "re", "mi", "fa", "sol", "la", "si"];
+        let black_notes = ["do#", "re#", "fa#", "sol#", "sib"];
+
+        class Button {
+            constructor(x, y, id, type) {
+                this.x = x;
+                this.y = y;
+                this.id = id;
+                this.type = type;
+
+                this.createButton(this.x, this.y, this.id, this.type);
+            }
+
+            createButton(x, y, id, type) {
+                buttons.push({ x: x, y: y, id: id, type: type });
+            }
+        }
+
+        const PIANO_KEY_WIDTH = 50;
+        const PIANO_KEY_HEIGHT = (1080 / 3);
+
+        const PIANO_BLACK_KEY_WIDTH = 25;
+        const PIANO_BLACK_KEY_HEIGHT = (1080 / 3) / 2;
+
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+
+        function putpixel_raw(x, y, color) {
+            ctx.fillStyle = color;
+            ctx.fillRect(x, y, 1, 1);
+        }
+
+        function fillRect_raw(x, y, sizex, sizey, color) {
+            ctx.fillStyle = color;
+            ctx.fillRect(x, y, sizex, sizey);
+        }
+
+        function createWhitePianoKey(x, y) {
+            fillRect_raw(x, y, PIANO_KEY_WIDTH, PIANO_KEY_HEIGHT, "white");
+        }
+
+        function createBlackPianoKey(x, y) {
+            fillRect_raw(x, y, PIANO_BLACK_KEY_WIDTH, PIANO_BLACK_KEY_HEIGHT, "black");
+        }
+
+        function getNote(id) {
+            // notes: i[0..6]
+            // black_notes: i[0..4]
+            let umbral = 7;
+
+            if (id > 27) {
+                let j = id;
+
+                while (j >= (5)) {
+                    j -= (umbral);
+                }
+
+                // console.log(j);
+
+                if (j < 0) {
+                    j += 2;
+                }
+
+                if (j < (5)) {
+
+                    if (getNote(id - 1) == "do#") {
+                        return black_notes[1];
+                    }
+                    if (getNote(id - 1) == "re#") {
+                        return black_notes[2];
+                    }
+
+                    if (getNote(id - 1) == "fa#") {
+                        return black_notes[3];
+                    }
+
+                    if (getNote(id - 1) == "sol#") {
+                        return black_notes[4];
+                    }
+
+                    if (getNote(id - 1) == "sib") {
+                        return black_notes[0];
+                    }
+
+
+                    return black_notes[j];
+
+                } else {
+                    while (j >= (5)) {
+                        j -= (5);
+                    }
+
+                    return black_notes[j];
+                }
+            }
+
+            if (id < umbral) {
+                return notes[id];
+
+            } else {
+                let j = id;
+                while (j >= umbral) {
+                    j -= umbral;
+                }
+
+                return notes[j];
+            }
+        }
+
+        for (let i = 0; i < 1080; i++) {
+            for (let j = 0; j < 1920; j++) {
+                putpixel_raw(j, i, "purple");
+            }
+        }
+
+        function returnKeyType(type) {
+            if (type) {
+                return "Blanca";
+
+            } else {
+                return "Negra";
+            }
+        }
+
+        document.addEventListener('click', (event) => {
+            let x = event.pageX;
+            let y = event.pageY;
+
+            console.log(`Coordenadas del ratón: x=${x}, y=${y}`);
+
+            let found = 0;
+            for (let i = 0; i < buttons.length; i++) {
+                if (buttons[i].type === 0) {
+                    if ((buttons[i].x) <= x && (buttons[i].x + PIANO_BLACK_KEY_WIDTH) >= x && 100 <= y && buttons[i].y >= y) {
+                        console.log(`Tecla presionada en x=${buttons[i].x}, y=${buttons[i].y}: ${returnKeyType(buttons[i].type)}`);
+                        console.log(`Nota: ${getNote(buttons[i].id)}`);
+                        console.log(`La tecla termina en x=${buttons[i].x + PIANO_BLACK_KEY_WIDTH}, y=${buttons[i].y}`);
+                        found = 1;
+                        break;
+                    }
+                }
+            }
+
+            if (!found) {
+                for (let i = 0; i < buttons.length; i++) {
+                    if (buttons[i].type) {
+                        if ((buttons[i].x) <= x && (buttons[i].x + PIANO_KEY_WIDTH) >= x && 100 <= y && buttons[i].y >= y) {
+                            console.log(`Tecla presionada en x=${buttons[i].x}, y=${buttons[i].y}: ${returnKeyType(buttons[i].type)}`);
+                            console.log(`Nota a partir del id=${buttons[i].id}: ${getNote(buttons[i].id)}`);
+
+                            if (getNote(buttons[i].id) == "do" && buttons[i].id >= 0 && buttons[i].id < 7) {
+                                console.log("DO GRAVE");
+                                playNote(audioContext.currentTime, 0.3, 130);
+
+                            } else if (getNote(buttons[i].id) == "do" && buttons[i].id > 6 && buttons[i].id < 14) {
+                                console.log("DO AGUDO");
+                                playNote(audioContext.currentTime, 0.3, 261);
+
+                            } else if (getNote(buttons[i].id) == "do" && buttons[i].id > 13 && buttons[i].id < 20) {
+                                console.log("DO MÁS AGUDO");
+                                playNote(audioContext.currentTime, 0.3, 523);
+                            }
+
+                            if (getNote(buttons[i].id) == "re" && buttons[i].id >= 0 && buttons[i].id < 7) {
+                                console.log("RE GRAVE");
+                                playNote(audioContext.currentTime, 0.3, 146);
+
+                            } else if (getNote(buttons[i].id) == "re" && buttons[i].id > 6 && buttons[i].id < 14) {
+                                console.log("RE AGUDO");
+                                playNote(audioContext.currentTime, 0.3, 293);
+
+                            } else if (getNote(buttons[i].id) == "re" && buttons[i].id > 13 && buttons[i].id < 20) {
+                                console.log("RE MÁS AGUDO");
+                                playNote(audioContext.currentTime, 0.3, 587);
+                            }
+
+                            if (getNote(buttons[i].id) == "mi" && buttons[i].id >= 0 && buttons[i].id < 7) {
+                                console.log("MI GRAVE");
+                                playNote(audioContext.currentTime, 0.3, 164);
+
+                            } else if (getNote(buttons[i].id) == "mi" && buttons[i].id > 6 && buttons[i].id < 14) {
+                                console.log("MI AGUDO");
+                                playNote(audioContext.currentTime, 0.3, 329);
+
+                            } else if (getNote(buttons[i].id) == "mi" && buttons[i].id > 13 && buttons[i].id < 20) {
+                                console.log("MI MÁS AGUDO");
+                                playNote(audioContext.currentTime, 0.3, 659);
+                            }
+
+                            if (getNote(buttons[i].id) == "fa" && buttons[i].id >= 0 && buttons[i].id < 7) {
+                                console.log("FA GRAVE");
+                                playNote(audioContext.currentTime, 0.3, 174);
+
+                            } else if (getNote(buttons[i].id) == "fa" && buttons[i].id > 6 && buttons[i].id < 14) {
+                                console.log("FA AGUDO");
+                                playNote(audioContext.currentTime, 0.3, 349);
+
+                            } else if (getNote(buttons[i].id) == "fa" && buttons[i].id > 13 && buttons[i].id < 20) {
+                                console.log("FA MÁS AGUDO");
+                                playNote(audioContext.currentTime, 0.3, 698);
+                            }
+
+                            if (getNote(buttons[i].id) == "sol" && buttons[i].id >= 0 && buttons[i].id < 7) {
+                                console.log("SOL GRAVE");
+                                playNote(audioContext.currentTime, 0.3, 195);
+
+                            } else if (getNote(buttons[i].id) == "sol" && buttons[i].id > 6 && buttons[i].id < 14) {
+                                console.log("SOL AGUDO");
+                                playNote(audioContext.currentTime, 0.3, 391);
+
+                            } else if (getNote(buttons[i].id) == "sol" && buttons[i].id > 13 && buttons[i].id < 20) {
+                                console.log("SOL MÁS AGUDO");
+                                playNote(audioContext.currentTime, 0.3, 783);
+                            }
+
+                            if (getNote(buttons[i].id) == "la" && buttons[i].id >= 0 && buttons[i].id < 7) {
+                                console.log("LA GRAVE");
+                                playNote(audioContext.currentTime, 0.3, 220);
+
+                            } else if (getNote(buttons[i].id) == "la" && buttons[i].id > 6 && buttons[i].id < 14) {
+                                console.log("LA AGUDO");
+                                playNote(audioContext.currentTime, 0.3, 440);
+
+                            } else if (getNote(buttons[i].id) == "la" && buttons[i].id > 13 && buttons[i].id < 20) {
+                                console.log("LA MÁS AGUDO");
+                                playNote(audioContext.currentTime, 0.3, 880);
+                            }
+
+                            if (getNote(buttons[i].id) == "si" && buttons[i].id >= 0 && buttons[i].id < 7) {
+                                console.log("SI GRAVE");
+                                playNote(audioContext.currentTime, 0.3, 246);
+
+                            } else if (getNote(buttons[i].id) == "si" && buttons[i].id > 6 && buttons[i].id < 14) {
+                                console.log("SI AGUDO");
+                                playNote(audioContext.currentTime, 0.3, 493);
+
+                            } else if (getNote(buttons[i].id) == "si" && buttons[i].id > 13 && buttons[i].id <= 20) {
+                                console.log("SI MÁS AGUDO");
+                                playNote(audioContext.currentTime, 0.3, 987);
+                            }
+                            console.log(`La tecla termina en x=${buttons[i].x + PIANO_KEY_WIDTH}, y=${buttons[i].y}`);
+                            break;
+                        }
+                    }
+                }
+            }
+        })
+
+        const audioContext = new AudioContext();
+
+        function playNote(startTime, duration, frequency) {
+            const oscillator = audioContext.createOscillator();
+            oscillator.type = 'sine';
+            oscillator.frequency.value = frequency;
+            oscillator.connect(audioContext.destination);
+            oscillator.start(startTime);
+            oscillator.stop(startTime + duration);
+        }
+
+        let p = -40;
+
+        for (let i = 0; i < 28; i++) {
+            p += 55; /* 50 mide cada tecla, 55 para saltar a la siguiente tecla y dejar un margen */
+            createWhitePianoKey(p, 100);
+            id++;
+            const boton = new Button(p, 100 + PIANO_KEY_HEIGHT, id, 1);
+        }
+
+        let last = 50;
+
+        const payload1 = (115 - 50);
+        const payload2 = (215 - 115);
+        const payload3 = (275 - 215);
+        const payload4 = (335 - 275);
+
+        console.log(`${id}`);
+
+        for (let i = 0; i < 3; i++) {
+            createBlackPianoKey(last, 100);
+            id++;
+            console.log(id);
+            const boton1 = new Button(last, 100 + PIANO_BLACK_KEY_HEIGHT, id, 0);
+            createBlackPianoKey(last + payload1, 100);
+            id++;
+            last += payload1;
+            const boton2 = new Button(last, 100 + PIANO_BLACK_KEY_HEIGHT, id, 0);
+            createBlackPianoKey(last + payload2, 100);
+            id++;
+            last += payload2;
+            const boton3 = new Button(last, 100 + PIANO_BLACK_KEY_HEIGHT, id, 0);
+            createBlackPianoKey(last + payload3, 100);
+            id++;
+            last += payload3;
+            const boton4 = new Button(last, 100 + PIANO_BLACK_KEY_HEIGHT, id, 0);
+            createBlackPianoKey(last + payload4, 100);
+            ctx.fillText("do", 0, 0);
+            id++;
+            last += payload4;
+            const boton5 = new Button(last, 100 + PIANO_BLACK_KEY_HEIGHT, id, 0);
+
+            last += 100;
+        }
+    </script>
+</body>
+
+</html>
