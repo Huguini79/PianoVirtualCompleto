@@ -65,7 +65,7 @@
             // black_notes: i[0..4]
             let umbral = 7;
 
-            if (id > 21) {
+            if (id >= 21) {
                 let j = id;
 
                 while (j >= (5)) {
@@ -151,6 +151,81 @@
                     if ((buttons[i].x) <= x && (buttons[i].x + PIANO_BLACK_KEY_WIDTH) >= x && 100 <= y && buttons[i].y >= y) {
                         console.log(`Tecla presionada en x=${buttons[i].x}, y=${buttons[i].y}: ${returnKeyType(buttons[i].type)}`);
                         console.log(`Nota: ${getNote(buttons[i].id)}`);
+
+                        if (getNote(buttons[i].id) == "do#" && buttons[i].id >= 21 && buttons[i].id < 26) {
+                            console.log("DO# GRAVE");
+                            playNote(audioContext.currentTime, 0.3, 138);
+
+                        } else if (getNote(buttons[i].id) == "do#" && buttons[i].id > 25 && buttons[i].id < 31) {
+                            console.log("DO# AGUDO");
+                            playNote(audioContext.currentTime, 0.3, 277);
+
+                        } else if (getNote(buttons[i].id) == "do#" && buttons[i].id > 30 && buttons[i].id < 36) {
+                            console.log("DO# MÁS AGUDO");
+                            playNote(audioContext.currentTime, 0.3, 554);
+                        }
+
+                        if (getNote(buttons[i].id) == "re#" && buttons[i].id >= 21 && buttons[i].id < 26) {
+                            console.log("RE# GRAVE");
+                            playNote(audioContext.currentTime, 0.3, 155);
+
+                        } else if (getNote(buttons[i].id) == "re#" && buttons[i].id > 25 && buttons[i].id < 31) {
+                            console.log("RE# AGUDO");
+                            playNote(audioContext.currentTime, 0.3, 311);
+
+                        } else if (getNote(buttons[i].id) == "re#" && buttons[i].id > 30 && buttons[i].id < 36) {
+                            console.log("RE# MÁS AGUDO");
+                            playNote(audioContext.currentTime, 0.3, 622);
+                        }
+
+                        if (getNote(buttons[i].id) == "fa#" && buttons[i].id >= 21 && buttons[i].id < 26)
+                        {
+                            console.log("FA# GRAVE");
+                            playNote(audioContext.currentTime, 0.3, 184);
+                        
+                        } else if (getNote(buttons[i].id) == "fa#" && buttons[i].id > 25 && buttons[i].id < 31)
+                        {
+                            console.log("FA# AGUDO");
+                            playNote(audioContext.currentTime, 0.3, 369);
+                        
+                        } else if (getNote(buttons[i].id) == "fa#" && buttons[i].id > 30 && buttons[i].id < 36)
+                        {
+                            console.log("FA# MÁS AGUDO");
+                            playNote(audioContext.currentTime, 0.3, 739);
+                        }
+
+                        if (getNote(buttons[i].id) == "sol#" && buttons[i].id >= 21 && buttons[i].id < 26)
+                        {
+                            console.log("SOL# GRAVE");
+                            playNote(audioContext.currentTime, 0.3, 207);
+
+                        } else if (getNote(buttons[i].id) == "sol#" && buttons[i].id > 25 && buttons[i].id < 31)
+                        {
+                            console.log("SOL# AGUDO");
+                            playNote(audioContext.currentTime, 0.3, 415);
+
+                        } else if (getNote(buttons[i].id) == "sol#" && buttons[i].id > 30 && buttons[i].id < 36)
+                        {
+                            console.log("SOL# MÁS AGUDO");
+                            playNote(audioContext.currentTime, 0.3, 830);
+                        }
+
+                        if (getNote(buttons[i].id) == "sib" && buttons[i].id >= 21 && buttons[i].id < 26)
+                        {
+                            console.log("SIB GRAVE");
+                            playNote(audioContext.currentTime, 0.3, 233);
+
+                        } else if (getNote(buttons[i].id) == "sib" && buttons[i].id > 25 && buttons[i].id < 31)
+                        {
+                            console.log("SIB AGUDO");
+                            playNote(audioContext.currentTime, 0.3, 466);
+
+                        } else if (getNote(buttons[i].id) == "sib" && buttons[i].id > 30 && buttons[i].id < 36)
+                        {
+                            console.log("SIB MÁS AGUDO");
+                            playNote(audioContext.currentTime, 0.3, 932);
+                        }
+
                         console.log(`La tecla termina en x=${buttons[i].x + PIANO_BLACK_KEY_WIDTH}, y=${buttons[i].y}`);
                         found = 1;
                         break;
