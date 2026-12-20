@@ -399,7 +399,7 @@
 
         function playNote(startTime, duration, frequency) {
             const oscillator = audioContext.createOscillator();
-            oscillator.type = 'sine';
+            oscillator.type = 'square';
             oscillator.frequency.value = frequency;
             oscillator.connect(audioContext.destination);
             oscillator.start(startTime);
