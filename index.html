@@ -178,50 +178,41 @@
                             playNote(audioContext.currentTime, 0.3, 622);
                         }
 
-                        if (getNote(buttons[i].id) == "fa#" && buttons[i].id >= 21 && buttons[i].id < 26)
-                        {
+                        if (getNote(buttons[i].id) == "fa#" && buttons[i].id >= 21 && buttons[i].id < 26) {
                             console.log("FA# GRAVE");
                             playNote(audioContext.currentTime, 0.3, 184);
-                        
-                        } else if (getNote(buttons[i].id) == "fa#" && buttons[i].id > 25 && buttons[i].id < 31)
-                        {
+
+                        } else if (getNote(buttons[i].id) == "fa#" && buttons[i].id > 25 && buttons[i].id < 31) {
                             console.log("FA# AGUDO");
                             playNote(audioContext.currentTime, 0.3, 369);
-                        
-                        } else if (getNote(buttons[i].id) == "fa#" && buttons[i].id > 30 && buttons[i].id < 36)
-                        {
+
+                        } else if (getNote(buttons[i].id) == "fa#" && buttons[i].id > 30 && buttons[i].id < 36) {
                             console.log("FA# MÁS AGUDO");
                             playNote(audioContext.currentTime, 0.3, 739);
                         }
 
-                        if (getNote(buttons[i].id) == "sol#" && buttons[i].id >= 21 && buttons[i].id < 26)
-                        {
+                        if (getNote(buttons[i].id) == "sol#" && buttons[i].id >= 21 && buttons[i].id < 26) {
                             console.log("SOL# GRAVE");
                             playNote(audioContext.currentTime, 0.3, 207);
 
-                        } else if (getNote(buttons[i].id) == "sol#" && buttons[i].id > 25 && buttons[i].id < 31)
-                        {
+                        } else if (getNote(buttons[i].id) == "sol#" && buttons[i].id > 25 && buttons[i].id < 31) {
                             console.log("SOL# AGUDO");
                             playNote(audioContext.currentTime, 0.3, 415);
 
-                        } else if (getNote(buttons[i].id) == "sol#" && buttons[i].id > 30 && buttons[i].id < 36)
-                        {
+                        } else if (getNote(buttons[i].id) == "sol#" && buttons[i].id > 30 && buttons[i].id < 36) {
                             console.log("SOL# MÁS AGUDO");
                             playNote(audioContext.currentTime, 0.3, 830);
                         }
 
-                        if (getNote(buttons[i].id) == "sib" && buttons[i].id >= 21 && buttons[i].id < 26)
-                        {
+                        if (getNote(buttons[i].id) == "sib" && buttons[i].id >= 21 && buttons[i].id < 26) {
                             console.log("SIB GRAVE");
                             playNote(audioContext.currentTime, 0.3, 233);
 
-                        } else if (getNote(buttons[i].id) == "sib" && buttons[i].id > 25 && buttons[i].id < 31)
-                        {
+                        } else if (getNote(buttons[i].id) == "sib" && buttons[i].id > 25 && buttons[i].id < 31) {
                             console.log("SIB AGUDO");
                             playNote(audioContext.currentTime, 0.3, 466);
 
-                        } else if (getNote(buttons[i].id) == "sib" && buttons[i].id > 30 && buttons[i].id < 36)
-                        {
+                        } else if (getNote(buttons[i].id) == "sib" && buttons[i].id > 30 && buttons[i].id < 36) {
                             console.log("SIB MÁS AGUDO");
                             playNote(audioContext.currentTime, 0.3, 932);
                         }
@@ -335,6 +326,72 @@
                         }
                     }
                 }
+            }
+        })
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key == "q") {
+                playNote(audioContext.currentTime, 0.2, 174);
+            }
+            if (event.key == "w") {
+                playNote(audioContext.currentTime, 0.2, 195);
+            }
+            if (event.key == "e") {
+                playNote(audioContext.currentTime, 0.2, 220);
+            }
+            if (event.key == "r") {
+                playNote(audioContext.currentTime, 0.2, 246);
+            }
+            if (event.key == "t") {
+                playNote(audioContext.currentTime, 0.2, 261);
+            }
+
+            if (event.key == "y") {
+                playNote(audioContext.currentTime, 0.2, 293);
+            }
+
+            if (event.key == "u") {
+                playNote(audioContext.currentTime, 0.2, 329);
+            }
+
+            if (event.key == "i") {
+                playNote(audioContext.currentTime, 0.2, 349);
+            }
+
+            if (event.key == "o") {
+                playNote(audioContext.currentTime, 0.2, 391);
+            }
+
+            if (event.key == "p") {
+                playNote(audioContext.currentTime, 0.2, 440);
+            }
+
+            if (event.key == "9") {
+                playNote(audioContext.currentTime, 0.2, 369);
+            }
+
+            if (event.key == "7") {
+                playNote(audioContext.currentTime, 0.2, 311);
+            }
+
+            if (event.key == "6") {
+                playNote(audioContext.currentTime, 0.2, 277);
+            }
+
+            if (event.key == "4") {
+                playNote(audioContext.currentTime, 0.2, 233);
+            }
+
+            if (event.key == "3") {
+                playNote(audioContext.currentTime, 0.2, 207);
+            }
+
+            if (event.key == "2") {
+                playNote(audioContext.currentTime, 0.2, 184);
+            }
+
+            if (event.key == "0") {
+                playNote(audioContext.currentTime, 0.2, 415);
             }
         })
 
